@@ -1,0 +1,29 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "config"
+    label: "Configuración General"
+    files:
+      - label: "Prólogo y Datos del Sitio"
+        name: "general"
+        file: "content/general.json"
+        fields:
+          - {label: "Título del Sitio", name: "site_title", widget: "string"}
+          - {label: "Texto del Prólogo", name: "prologo_text", widget: "markdown"}
+
+  - name: "ebooks"
+    label: "Mis Ebooks (Departamentos)"
+    folder: "content/ebooks"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Nombre del Departamento", name: "title", widget: "string"}
+      - {label: "Imagen de Portada", name: "featured_image", widget: "image"}
+      - {label: "Descripción breve", name: "description", widget: "text"}
+      - {label: "Archivo PDF/Ebook", name: "ebook_file", widget: "file"}
+      - {label: "Fecha de publicación", name: "date", widget: "datetime"}
